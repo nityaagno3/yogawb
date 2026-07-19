@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SereneMind Yoga Studio</title>
+    <style>
+        /* --- Design Tokens & Reset --- */
+        :root {
+            --sage: #8A9A86;
+            --cream: #FDFBF7;
+            --slate: #3A4742;
+            --terracotta: #D4A373;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--slate);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Hero Section with Parallax Mood --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(138, 154, 134, 0.4), rgba(253, 251, 247, 1)), 
+                        url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1920') no-repeat center center/cover;
+            background-attachment: fixed;
+            padding: 20px;
+        }
+
+        .hero-content {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1.2s forwards 0.3s;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            color: var(--slate);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .cta-btn {
+            padding: 12px 30px;
+            font-size: 1rem;
+            background-color: var(--slate);
+            color: var(--cream);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .cta-btn:hover {
+            background-color: var(--terracotta);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* --- Interactive Classes Section --- */
+        .classes-section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1px solid var(--sage);
+            background: transparent;
+            color: var(--slate);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--sage);
+            color: var(--cream);
+        }
+
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .class-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition-smooth);
+            display: block;
+        }
+
+        .class-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .card-img-container {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .class-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        /* Interactive Zoom & Overlay effect */
+        .class-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(58, 71, 66, 0.4);
+            opacity: 0;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .class-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .card-content p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* --- Micro-Animations & Utilities --- */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Fixes */
+        @media(max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .filter-container { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+      <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 style="color: navy;">Nity-Yoga Classes</h1><hr><br>
+  
+            <h1>FIND YOUR BALANCE</h1>
+            <p>Breathe in peace, exhale tension. Join our daily mindful sessions.</p>
+            <a href="#classes" class="cta-btn">Explore Classes</a>
+        </div>
+    </section>
+
+    <!-- Interactive Classes Section -->
+    <section class="classes-section id="classes"">
+        <h2 class="section-title reveal">Our Journey Offerings</h2>
+        
+        <!-- Filter Controls -->
+        <div class="filter-container reveal">
+            <button class="filter-btn active" data-filter="all">All Styles</button>
+            <button class="filter-btn" data-filter="gentle">Gentle / Flow</button>
+            <button class="filter-btn" data-filter="dynamic">Dynamic / Strength</button>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="class-grid">
+            <!-- Card 1 -->
+            <div class="class-card reveal" data-category="gentle">
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=600" alt="Vinyasa Flow">
+                    <div class="card-overlay"><span>Flowing Grace</span></div>
+                </div>
+                <div class="card-content">
+                    <h3>Vinyasa Flow</h3>
+                    <p>Connect movement with breath. A fluid, graceful sequence that builds flexibility and clears your mental workspace.</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="class-card reveal" data-category="dynamic">
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1588286840104-8957b019727f?q=80&w=600" alt="Ashtanga Yoga">
+                    <div class="card-overlay"><span>Inner Fire</span></div>
+                </div>
+                <div class="card-content">
+                    <h3>Power Ashtanga</h3>
+                    <p>An energetic, structured practice structured around stamina and muscular tracking. Best for working up a sweat.</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="class-card reveal" data-category="gentle">
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?q=80&w=600" alt="Yin Yoga">
+                    <div class="card-overlay"><span>Still Waters</span></div>
+                </div>
+                <div class="card-content">
+                    <h3>Deep Yin</h3>
+                    <p>Slow down entirely with passive poses held for longer durations. Focuses deep down on connective tissues and absolute stillness.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Handling Interactivity -->
+    <script>
+        // 1. Dynamic Class Filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const classCards = document.querySelectorAll('.class-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Toggle active button UI
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const filterValue = button.getAttribute('data-filter');
+
+                classCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    
+                    // Smooth scaling animation out and in during filter
+                    if (filterValue === 'all' || filterValue === cardCategory) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.transform = 'scale(1)';
+                            card.style.opacity = '1';
+                        }, 50);
+                    } else {
+                        card.style.transform = 'scale(0.8)';
+                        card.style.opacity = '0';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300); // matches transition time
+                    }
+                });
+            });
+        });
+
+        // 2. Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            for (let i = 0; i < revealElements.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = revealElements[i].getBoundingClientRect().top;
+                const elementVisible = 150; // trigger point
+
+                if (elementTop < windowHeight - elementVisible) {
+                    revealElements[i].classList.add('active');
+                }
+            }
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Run once on load to catch things above the fold
+        revealOnScroll();
+    </script>
+</body>
+</html>

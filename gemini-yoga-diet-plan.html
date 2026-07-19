@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Vegetarian Diet Plan</title>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #e8f5e9;
+            --secondary: #f9a825;
+            --dark: #263238;
+            --light: #ffffff;
+            --bg: #f4f6f7;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--dark);
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #607d8b;
+            font-size: 1.1rem;
+        }
+
+        /* Interactive Controls */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease;
+        }
+
+        .btn {
+            background: var(--light);
+            border: 2px solid var(--primary-light);
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn.active {
+            background: var(--primary);
+            color: var(--light);
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+        }
+
+        /* Main Dashboard Grid */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Sidebar / Macros Card */
+        .card {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            transition: var(--transition);
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--bg);
+        }
+
+        .calorie-display {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .calorie-unit {
+            font-size: 1rem;
+            color: #78909c;
+            font-weight: 400;
+        }
+
+        .macro-group {
+            margin-top: 30px;
+        }
+
+        .macro-item {
+            margin-bottom: 20px;
+        }
+
+        .macro-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .macro-bar-container {
+            background: var(--bg);
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .macro-bar {
+            height: 100%;
+            border-radius: 5px;
+            width: 0; /* Animated via JS */
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .bg-protein { background: #42a5f5; }
+        .bg-carbs { background: #ff7043; }
+        .bg-fats { background: #66bb6a; }
+
+        /* Meals Timeline Column */
+        .meals-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .meal-card {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s forwards;
+        }
+
+        .meal-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .meal-icon {
+            font-size: 2.5rem;
+            background: var(--primary-light);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .meal-info {
+            flex-grow: 1;
+        }
+
+        .meal-tag {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--secondary);
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .meal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .meal-desc {
+            font-size: 0.9rem;
+            color: #78909c;
+        }
+
+        .meal-cals {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+            text-align: right;
+            min-width: 80px;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Your Perfect Vegetarian Diet Plan</h1>
+        <p>Nutritious, balanced, and dynamic macro targets based on your daily caloric goals.</p>
+    </header>
+
+    <div class="controls">
+        <button class="btn" onclick="updateDiet(1500, this)">1500 kcal (Weight Loss)</button>
+        <button class="btn active" onclick="updateDiet(2000, this)">2000 kcal (Maintenance)</button>
+        <button class="btn" onclick="updateDiet(2500, this)">2500 kcal (Muscle Gain)</button>
+    </div>
+
+    <div class="dashboard">
+        <!-- Summary Sidebar -->
+        <div class="card">
+            <h2>Daily Target</h2>
+            <div>
+                <span class="calorie-display" id="cal-count">2000</span>
+                <span class="calorie-unit">kcal / day</span>
+            </div>
+
+            <div class="macro-group">
+                <div class="macro-item">
+                    <div class="macro-label">
+                        <span>Protein (25%)</span>
+                        <span id="protein-gram">125g</span>
+                    </div>
+                    <div class="macro-bar-container">
+                        <div class="macro-bar bg-protein" id="protein-bar" style="width: 25%"></div>
+                    </div>
+                </div>
+
+                <div class="macro-item">
+                    <div class="macro-label">
+                        <span>Carbs (50%)</span>
+                        <span id="carbs-gram">250g</span>
+                    </div>
+                    <div class="macro-bar-container">
+                        <div class="macro-bar bg-carbs" id="carbs-bar" style="width: 50%"></div>
+                    </div>
+                </div>
+
+                <div class="macro-item">
+                    <div class="macro-label">
+                        <span>Fats (25%)</span>
+                        <span id="fats-gram">56g</span>
+                    </div>
+                    <div class="macro-bar-container">
+                        <div class="macro-bar bg-fats" id="fats-bar" style="width: 25%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meals Timeline -->
+        <div class="meals-timeline" id="meals-container">
+            <!-- Rendered via JavaScript for clean animation triggers -->
+        </div>
+    </div>
+</div>
+
+<script>
+    // Data Matrix for meals across different calorie tiers
+    const dietData = {
+        1500: {
+            protein: 94, carbs: 188, fats: 42,
+            meals: [
+                { type: 'Breakfast', icon: '🥑', title: 'Tofu Scramble & Avocado Toast', desc: '150g firm tofu, 1 slice whole grain toast, 1/4 avocado, spinach.', cals: 375 },
+                { type: 'Lunch', icon: '🥗', title: 'Mediterranean Chickpea Bowl', desc: '1 cup chickpeas, cucumber, tomatoes, 50g feta cheese, lemon dressing.', cals: 450 },
+                { type: 'Snack', icon: '🍓', title: 'Greek Yogurt & Berries', desc: '150g low-fat Greek yogurt (or soy alternative) with a handful of fresh berries.', cals: 150 },
+                { type: 'Dinner', icon: '🍲', title: 'Lentil Curry & Quinoa', desc: '3/4 cup cooked brown lentils, 1/2 cup cooked quinoa, mixed steamed broccoli.', cals: 525 }
+            ]
+        },
+        2000: {
+            protein: 125, carbs: 250, fats: 56,
+            meals: [
+                { type: 'Breakfast', icon: '🥑', title: 'Premium Tofu Scramble', desc: '200g firm tofu, 2 slices whole grain toast, 1/2 avocado, side of grilled tomatoes.', cals: 500 },
+                { type: 'Lunch', icon: '🥗', title: 'Power Chickpea & Quinoa Bowl', desc: '1.5 cups chickpeas, 1/2 cup quinoa, mixed greens, tahini dressing.', cals: 600 },
+                { type: 'Snack', icon: '🌰', title: 'Yogurt, Berries & Almonds', desc: '200g Greek yogurt, mixed berries, 15g almonds.', cals: 200 },
+                { type: 'Dinner', icon: '🍲', title: 'Rich Lentil Curry & Quinoa', desc: '1 cup cooked lentils, 1 cup cooked quinoa, broccoli sautéed in olive oil.', cals: 700 }
+            ]
+        },
+        2500: {
+            protein: 156, carbs: 312, fats: 69,
+            meals: [
+                { type: 'Breakfast', icon: '🥑', title: 'Ultimate High-Protein Breakfast', desc: '250g tofu scramble, 2 slices toast, 1/2 avocado, 1 glass soy milk.', cals: 625 },
+                { type: 'Lunch', icon: '🥗', title: 'Max Protein Chickpea Harvest Bowl', desc: '2 cups chickpeas, 1 cup quinoa, pumpkin seeds, mixed greens, avocado dressing.', cals: 750 },
+                { type: 'Snack', icon: '🍌', title: 'Protein Smoothie & Nuts', desc: '1 scoop plant protein powder, 1 banana, 1 cup almond milk, 30g walnuts.', cals: 250 },
+                { type: 'Dinner', icon: '🍲', title: 'Mass Builder Lentil Curry', desc: '1.5 cups cooked lentils, 1.5 cups quinoa, generous serving of mixed greens and broccoli.', cals: 875 }
+            ]
+        }
+    };
+
+    function updateDiet(calories, element) {
+        // Toggle Active Button state
+        document.querySelectorAll('.btn').forEach(btn => btn.classList.remove('active'));
+        if(element) element.classList.add('active');
+
+        const data = dietData[calories];
+
+        // Animate Calorie Target Number text
+        animateCounter('cal-count', calories);
+
+        // Update Text & Trigger Bar Animations
+        document.getElementById('protein-gram').innerText = data.protein + 'g';
+        document.getElementById('carbs-gram').innerText = data.carbs + 'g';
+        document.getElementById('fats-gram').innerText = data.fats + 'g';
+
+        // Re-render Meals Timeline with stagger animations
+        const container = document.getElementById('meals-container');
+        container.innerHTML = '';
+
+        data.meals.forEach((meal, index) => {
+            const mealCard = document.createElement('div');
+            mealCard.className = 'meal-card';
+            mealCard.style.animationDelay = `${index * 0.1}s`;
+            
+            mealCard.innerHTML = `
+                <div class="meal-icon">${meal.icon}</div>
+                <div class="meal-info">
+                    <div class="meal-tag">${meal.type}</div>
+                    <div class="meal-title">${meal.title}</div>
+                    <div class="meal-desc">${meal.desc}</div>
+                </div>
+                <div class="meal-cals">${meal.cals} kcal</div>
+            `;
+            container.appendChild(mealCard);
+        });
+    }
+
+    function animateCounter(id, target) {
+        const obj = document.getElementById(id);
+        const current = parseInt(obj.innerText);
+        const duration = 400; 
+        const startTimestamp = performance.now();
+        
+        function step(timestamp) {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            obj.innerText = Math.floor(progress * (target - current) + current);
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            }
+        }
+        window.requestAnimationFrame(step);
+    }
+
+    // Initialize with 2000 kcal layout on first load
+    window.onload = () => {
+        updateDiet(2000, null);
+    };
+</script>
+</body>
+</html>

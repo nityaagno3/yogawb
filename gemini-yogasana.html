@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>योगसाधना: प्रमुख योगासने आणि माहिती</title>
+    <style>
+        /* Premium Healing Green & Warm Gold Color Palette */
+        :root {
+            --bg-canvas: #f4f6f0;
+            --primary-deep: #1e3f20;
+            --primary-sage: #557a61;
+            --accent-gold: #d4a373;
+            --text-main: #2b3a2c;
+            --text-light: #ffffff;
+            --card-glass: rgba(255, 255, 255, 0.85);
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --border-line: rgba(85, 122, 97, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            line-height: 1.8;
+            padding-bottom: 5rem;
+        }
+
+        /* Hero Header Section */
+        header {
+            background: linear-gradient(135deg, var(--primary-deep) 0%, #0d2412 100%);
+            color: var(--text-light);
+            text-align: center;
+            padding: 5rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: var(--bg-canvas);
+            clip-path: ellipse(60% 100% at 50% 100%);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            color: #eaf2ec;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #b3cbb9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Grid Wrapper */
+        main {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-deep);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-gold);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Dynamic Asana Cards Grid Layout */
+        .asana-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .asana-card {
+            background: var(--card-glass);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 30px rgba(30, 63, 32, 0.04);
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .asana-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(30, 63, 32, 0.09);
+        }
+
+        /* Image Frame Setup */
+        .asana-img-frame {
+            width: 100%;
+            height: 250px;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-line);
+            padding: 1rem;
+        }
+
+        .asana-img-frame img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: var(--transition-smooth);
+        }
+
+        .asana-card:hover .asana-img-frame img {
+            transform: scale(1.05);
+        }
+
+        /* Content Areas inside Card */
+        .asana-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .asana-name {
+            font-size: 1.6rem;
+            color: var(--primary-deep);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .asana-sanskrit {
+            font-style: italic;
+            color: var(--primary-sage);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px dashed var(--border-line);
+            padding-bottom: 0.5rem;
+        }
+
+        .info-block {
+            margin-bottom: 1.25rem;
+        }
+
+        .info-block h4 {
+            font-size: 1rem;
+            color: var(--primary-deep);
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        .info-block p, .info-block ol {
+            font-size: 0.95rem;
+            color: #3c4d3e;
+            padding-left: 1.2rem;
+        }
+
+        /* Custom Alert / Precaution Layout styling */
+        .precaution-box {
+            background-color: rgba(212, 163, 115, 0.12);
+            border-left: 4px solid var(--accent-gold);
+            padding: 0.8rem 1.2rem;
+            border-radius: 4px 12px 12px 4px;
+            margin-top: auto;
+        }
+
+        .precaution-box h4 {
+            color: #a6723c;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 480px) {
+            header h1 { font-size: 2.2rem; }
+            .asana-grid { grid-template-columns: 1fr; }
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #4a7c59;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #385f43;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>|| योगश्चित्तवृत्तिनिरोधः ||</h1>
+        <p>संपूर्ण आरोग्य, मानसिक शांतता आणि सुदृढ शरीरासाठी प्रमुख योगासनांची शास्त्रोक्त माहिती आणि कृती.</p>
+    </header>
+
+    <main>
+        <h2 class="section-title">प्रमुख योगासने (Essential Yogasanas)</h2>
+
+        <div class="asana-grid">
+            
+            <!-- Asana 1: Tadasana -->
+            <div class="asana-card">
+                <div class="asana-img-frame">
+                    <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcSdfwTOMnD1iU641qeWiLHNbsjPZBYnC50FksODnn5qQhR6tlab7tXZqapu0F3aXd-1b_GsMVUXTfCAY60" alt="ताडासन मुद्रा">
+                </div>
+                <div class="asana-content">
+                    <h3 class="asana-name">१. ताडासन</h3>
+                    <div class="asana-sanskrit">Mountain Pose (Tadasana)</div>
+                    
+                    <div class="info-block">
+                        <h4>कृती (Steps):</h4>
+                        <ol>
+                            <li>दोन्ही पायांवर सरळ उभे राहा आणि हात शरीराजवळ ठेवा.</li>
+                            <li>श्वास घेत दोन्ही हात वर करा आणि हाताची बोटे एकमेकांत गुंफून घ्या.</li>
+                            <li>टाचा वर उचला आणि संपूर्ण शरीराचे वजन पायाच्या बोटांवर आणून वर खेचा.</li>
+                        </ol>
+                    </div>
+
+                    <div class="info-block">
+                        <h4>फायदे (Benefits):</h4>
+                        <p>शरीराची मुद्रा (Posture) सुधारते, पाठीचा कणा मजबूत होतो आणि लहान मुलांची उंची वाढण्यास मदत होते.</p>
+                    </div>
+
+                    <div class="precaution-box">
+                        <h4>सावधानता (Precautions):</h4>
+                        <p>चक्कर येत असल्यास किंवा रक्तदाबाचा तीव्र त्रास असल्यास टाचा उंचावू नका.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Asana 2: Bhujangasana -->
+            <div class="asana-card">
+                <div class="asana-img-frame">
+                    <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcS6h2IGgQ7jC2sZ_3lvZSqqctnKdMymV-joG81QzXQWqrkREjR1ZLn6iJgwHnZ7kuy299TQm7nOjGyMllk" alt="भुजंगासन मुद्रा">
+                </div>
+                <div class="asana-content">
+                    <h3 class="asana-name">२. भुजंगासन</h3>
+                    <div class="asana-sanskrit">Cobra Pose (Bhujangasana)</div>
+                    
+                    <div class="info-block">
+                        <h4>कृती (Steps):</h4>
+                        <ol>
+                            <li>पोटावर उताणे झोपा, हात छातीच्या बाजूला जमिनीवर ठेवा.</li>
+                            <li>श्वास घेत शरीराचा पुढचा भाग (छाती आणि डोके) नागाच्या फण्यासारखा वर उचला.</li>
+                            <li>काही सेकंद या स्थितीत थांबून संथ श्वासोच्छ्वास सुरू ठेवा आणि हळूहळू खाली या.</li>
+                        </ol>
+                    </div>
+
+                    <div class="info-block">
+                        <h4>फायदे (Benefits):</h4>
+                        <p>पाठीचे स्नायू लवचिक बनतात, मणक्याचे आजार दूर होतात आणि पोटाची अतिरिक्त चरबी कमी होते.</p>
+                    </div>
+
+                    <div class="precaution-box">
+                        <h4>सावधानता (Precautions):</h4>
+                        <p>हर्निया, पोटाचे गंभीर आजार किंवा गरोदरपणात हे आसन करू नये.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Asana 3: Paschimottanasana -->
+            <div class="asana-card">
+                <div class="asana-img-frame">
+                    <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcSW0X6a0HaFQS9itfSwlAPNhgr9wHYk5JB4fylUUdn0uAuEVah9-MY77dLMGy9EFGeb3uXZj9i_Ck90Da0" alt="पश्चिमोत्तानासन मुद्रा">
+                </div>
+                <div class="asana-content">
+                    <h3 class="asana-name">३. पश्चिमोत्तानासन</h3>
+                    <div class="asana-sanskrit">Seated Forward Bend (Paschimottanasana)</div>
+                    
+                    <div class="info-block">
+                        <h4>कृती (Steps):</h4>
+                        <ol>
+                            <li>जमिनीवर दोन्ही पाय पुढे सरळ पसरून बसा.</li>
+                            <li>श्वास घेत दोन्ही हात वर करा आणि पाठीचा कणा ताठ ठेवा.</li>
+                            <li>श्वास सोडत पुढे वाका आणि हाताने पायाचे अंगठे पकडण्याचा प्रयत्न करा, डोके गुडघ्याला लावा.</li>
+                        </ol>
+                    </div>
+
+                    <div class="info-block">
+                        <h4>फायदे (Benefits):</h4>
+                        <p>हॅमस्ट्रिंग स्नायू ताणले जातात, पचनक्रिया अत्यंत गतिमान व सुधारित होते आणि मानसिक ताण कमी होतो.</p>
+                    </div>
+
+                    <div class="precaution-box">
+                        <h4>सावधानता (Precautions):</h4>
+                        <p>कंबरदुखीचा तीव्र त्रास (Slip Disc) असल्यास पुढे जास्त वाकू नये.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+    <div>
+    <hr><br><br>
+    <a href="yoga.html" class="btn">HOME</a>
+    
+</div>
+</body>
+</html>
